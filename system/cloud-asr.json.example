@@ -1,11 +1,13 @@
 {
-  "provider": "xiaomi-token-plan-cn",
-  "protocol": "openai-compatible",
-  "base_url": "https://token-plan-cn.xiaomimimo.com/v1",
-  "model": "mimo-v2.5-asr",
+  "provider": "deepseek",
+  "protocol": "deepseek-tools-asr",
+  "base_url": "https://api.deepseek.com",
+  "chat_base_url": "https://api.deepseek.com/v1",
+  "asr_url": "https://api.deepseek.com/v1/tools/asr",
+  "model": "deepseek-asr",
   "language": "auto",
-  "timeout_seconds": 20,
-  "api_key": "tp-把密钥填在这里",
+  "timeout_seconds": 60,
+  "api_key": "sk-把密钥填在这里",
   "normalize": {
     "enabled": true,
     "target_rms_dbfs": -16,
@@ -13,8 +15,8 @@
   },
   "cleanup": {
     "enabled": false,
-    "model": "mimo-v2.6-flash",
-    "timeout_seconds": 15,
+    "model": "deepseek-chat",
+    "timeout_seconds": 30,
     "max_completion_tokens": 1024,
     "temperature": 0.2,
     "min_chars": 0

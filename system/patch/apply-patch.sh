@@ -1,6 +1,6 @@
 #!/bin/bash
 # 升级/重装 mi-remote 后重新打补丁。
-# 默认：小米云端 ASR（mimo-asr）。长按返回可配置仍需 --mapping。
+# 默认：DeepSeek ASR（deepseek-asr）；小米 mimo-asr 仍一并打入。长按返回需 --mapping。
 # 用法: bash apply-patch.sh [版本号，默认 0.4.1] [--mapping]
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,6 +13,7 @@ for arg in "$@"; do
   esac
 done
 
+python3 "$HERE/apply-deepseek-asr.py" "$V"
 python3 "$HERE/apply-mimo-asr.py" "$V"
 python3 "$HERE/apply-ble-teardown.py" "$V"
 

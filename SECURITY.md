@@ -29,7 +29,7 @@
 ## 密钥约定（重要）
 
 - `system/cloud-asr.json` 与 `.env` 都含云端 API key，**都已写进 `.gitignore`**；仓库里只提交
-  `system/cloud-asr.json.example`（占位 key）。
+  `system/cloud-asr.json.example`（占位 key）；小米模板 `system/cloud-asr.json.example.mimo`。
 - **绝不**把 key 写进源代码、文档、issue、截图或日志。
 - 一旦怀疑泄漏：**先在 Token Plan 后台轮换 key**，再去清理 git 历史 —— 只删文件不够，
   历史提交里仍然能翻出来。

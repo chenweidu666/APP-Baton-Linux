@@ -6,19 +6,19 @@
 ![Platform](https://img.shields.io/badge/platform-Linux%20%2F%20GNOME%20Wayland-blue)
 ![Remote](https://img.shields.io/badge/remote-Xiaomi%20BLE%20Voice%20Remote%20(2717%3A32b8)-orange)
 ![托盘应用](https://img.shields.io/badge/%E6%89%98%E7%9B%98%E5%BA%94%E7%94%A8-Flutter-02569B)
-![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/master)
+![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/deepseek)
 
 [English](README.md) · **中文说明**
 
 **躺在沙发上 vibe coding。** Baton Mi 把一只便宜的小米蓝牙语音遥控器变成 AI 编程 agent 的免手控制器：
-**按住说话**（建议用小米 **MiMo** 做语音识别）、**一按打断**模型、**不碰键盘**就能在 agent / 编辑器 / 浏览器之间切窗口。
+**按住说话**（默认 **DeepSeek** 云端语音识别；小米 MiMo 仍可用）、**一按打断**模型、**不碰键盘**就能在 agent / 编辑器 / 浏览器之间切窗口。
 
 > 专为 **GNOME / Wayland** 而写 —— 在它上面，常见的按键注入工具（`wtype`、`xdotool`）根本不可用，
 > 所以本项目自带一个约 250 行的 **uinput 注入垫片**（30 ms/次，对比"每次新建虚拟设备"的 2.1 s/次）。
 
 ```
 遥控器按键 ──BLE HID──► mi-remote（动作引擎）──► uinput 注入垫片 ──► 桌面
-遥控器麦克风 ──BLE ATVV──► IMA ADPCM 解码 ──► 小米 MiMo ASR ──► 剪贴板 ──► Ctrl+Shift+V 上屏
+遥控器麦克风 ──BLE ATVV──► IMA ADPCM 解码 ──► DeepSeek ASR ──► 剪贴板 ──► Ctrl+Shift+V 上屏
 ```
 
 ## AI agent 循环，全在一只遥控器上
@@ -27,7 +27,7 @@
 
 | 我想 | 按 | 会发生什么 |
 |---|---|---|
-| 口述下一句 prompt | **按住语音** | 按住说话 → **小米 MiMo**（`mimo-v2.5-asr`）→ 自动粘到焦点窗口。不用切输入法 |
+| 口述下一句 prompt | **按住语音** | 按住说话 → **DeepSeek ASR** → 自动粘到焦点窗口。不用切输入法 |
 | 让模型立刻停下 | **短按电源** | `Esc`，即时生效：没有双击判定，连按也不会误触 |
 | 解开卡住的 agent | **短按 TV** | `Ctrl+B`（OpenCode：把阻塞的工具丢到后台） |
 | 在 agent / 编辑器 / 浏览器之间跳 | **长按菜单** → `←`/`→` | 真正的切换器，遍历**所有**窗口（`Alt+Tab` 只能在最近两个之间跳） |
@@ -40,8 +40,8 @@
 
 ## 特性
 
-- 🎙️ **按住语音键说话**，松手把文字自动上屏。**建议用小米 MiMo**（`mimo-v2.5-asr`）：电视遥控麦是远场小麦，云端识别率比本机 Paraformer 稳；转写大约 0.7–0.9 秒、不占本机几百 MB 内存。按量 **¥0.5 / 音频小时**（一句 5 秒约 ¥0.0007）；Token Plan 按 **30M Credits / 音频小时**。Key 写在本机 `system/cloud-asr.json`。详细换算见 [`docs/指南.md` §1.3.1](docs/指南.md)
-- ✍️ **可选：转写后再整理一层**（`cloud-asr.json` 的 `cleanup` 段，**默认关**）。小米 ASR 的提示词在网关注入、改不了，所以「口语 → 书面 prompt」由转写后的第二道对话模型（`mimo-v2.6-flash`）完成：纠错别字、补标点、去口水词，代码 / 路径 / 术语原样保留；**任何失败都回退原文**。默认不开是因为它把上屏从 ~1 秒拉到 ~2 秒（冷启动第一句 ~7 秒）；想用就设 `"cleanup": {"enabled": true}`。
+- 🎙️ **按住语音键说话**，松手把文字自动上屏。**默认 DeepSeek**（`POST /v1/tools/asr`）：不占本机语音模型内存；Key 写在本机 `system/cloud-asr.json`（模板见仓库；**小米 MiMo** 配置保留在 [`system/cloud-asr.json.example.mimo`](system/cloud-asr.json.example.mimo)，服务改 `--engine mimo-asr` 即可）。MiMo 说明仍见 [`docs/指南.md` §1.3.1](docs/指南.md)。
+- ✍️ **可选：转写后再整理一层**（`cleanup` 段，**默认关**）：默认模型 **`deepseek-chat`**；任何失败都回退原文。
 - ⏹️ **一键打断**：电源键 = `Esc`，即时、无双击延迟，连按也安全
 - 🚀 **一键启动**：双击主页 → OpenCode；双击 TV → Cursor；已打开则**直接拉前台**（不重复开窗）
 - 🪟 **窗口切换器**：长按菜单后 `←/→` 可遍历**所有**窗口（原生 `Alt+Tab` 只能在两个窗口间跳）

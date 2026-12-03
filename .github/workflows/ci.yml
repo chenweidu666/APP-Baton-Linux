@@ -21,7 +21,7 @@ jobs:
       - name: Install deps
         run: pip install numpy ruff
       - name: Unit tests
-        run: python -m unittest tests.test_mimo_asr
+        run: python -m unittest tests.test_mimo_asr tests.test_deepseek_asr
       - name: ruff lint
         run: ruff check .
       - name: ruff format

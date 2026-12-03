@@ -5,6 +5,16 @@
 
 ## Unreleased
 
+### 新增（Added）
+
+- **`deepseek` 默认分支**：云端语音默认 **DeepSeek**（`deepseek-asr` 引擎 + `system/patch/deepseek_asr.py`）
+- **小米 MiMo 完整保留**：`mimo_asr.py`、`apply-mimo-asr.py`、`cloud-asr.json.example.mimo`；`master` 分支仍为 MiMo 默认，可 `--engine mimo-asr` 切换
+- `apply-deepseek-asr.py`、`tests/test_deepseek_asr.py`；`cloud-asr-health` 按 `provider` 自动选探测模块
+
+### 变更（Changed）
+
+- `system/cloud-asr.json.example` 改为 DeepSeek 模板；`mi-remote.service` 默认 `--engine deepseek-asr`
+
 ## [0.1.1] - 2026-10-16
 
 ### 修复（Fixed）

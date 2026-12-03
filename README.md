@@ -6,12 +6,12 @@
 ![Platform](https://img.shields.io/badge/platform-Linux%20%2F%20GNOME%20Wayland-blue)
 ![Remote](https://img.shields.io/badge/remote-Xiaomi%20BLE%20Voice%20Remote%20(2717%3A32b8)-orange)
 ![Made with Flutter](https://img.shields.io/badge/tray%20app-Flutter-02569B)
-![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/master)
+![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/deepseek)
 
 **English** · [中文说明](README.zh-CN.md)
 
 **Vibe-code from the couch.** Baton Mi turns a cheap Xiaomi Bluetooth voice remote into a hands-free controller
-for your AI coding agent on Linux: **hold to talk** (recommended: Xiaomi **MiMo** ASR), **tap to interrupt** the model,
+for your AI coding agent on Linux: **hold to talk** (default: **DeepSeek** cloud ASR; Xiaomi MiMo still available), **tap to interrupt** the model,
 and **switch windows** between the agent, the editor and the browser — without touching the keyboard.
 
 Built for **GNOME / Wayland**, where the usual key-injection tools (`wtype`, `xdotool`) simply do not work —
@@ -22,7 +22,7 @@ the naive "create a virtual device every time" approach).
 
 ```
 Remote buttons ──BLE HID──► mi-remote (action engine) ──► uinput shim ──► desktop
-Remote mic     ──BLE ATVV─► IMA ADPCM decode ──► Xiaomi MiMo ASR ──► clipboard ──► Ctrl+Shift+V
+Remote mic     ──BLE ATVV─► IMA ADPCM decode ──► DeepSeek ASR ──► clipboard ──► Ctrl+Shift+V
 ```
 
 ## The AI-agent loop, on one remote
@@ -31,7 +31,7 @@ The moves you repeat all day while an agent writes your code — and the button 
 
 | What you want | Press | What happens |
 |---|---|---|
-| Dictate the next prompt | **hold Voice** | push-to-talk → **Xiaomi MiMo** (`mimo-v2.5-asr`) → pasted into the focused window. No IME switching |
+| Dictate the next prompt | **hold Voice** | push-to-talk → **DeepSeek ASR** → pasted into the focused window. No IME switching |
 | Stop the model mid-answer | **tap Power** | `Esc`, instantly: the double-tap test is gone, so pressing it again never misfires |
 | Unblock a stuck agent | **tap TV** | `Ctrl+B` (OpenCode: push the blocking tool to the background) |
 | Jump between agent / editor / browser | **hold Menu**, then `←`/`→` | a real switcher over **all** windows (`Alt+Tab` only toggles the last two) |
@@ -46,9 +46,9 @@ room, not just from your desk.
 ## Features
 
 - 🎙️ **Push-to-talk**: hold the mic key, speak, release — the transcription is pasted into the focused window.
-  **Recommended ASR: Xiaomi MiMo** (`mimo-v2.5-asr`). The TV-remote mic is far-field; the cloud model is built for that, lands in about 0.7–0.9 s, and avoids hundreds of MB of local ONNX RAM.
-  List price is **¥0.5 / audio hour** (~$0.074); Token Plan bills **30M Credits per audio hour**. A 5-second utterance is about **¥0.0007**. Put the key in local `system/cloud-asr.json`. Longer rationale: [`docs/指南.md` §1.3.1](docs/指南.md)
-- ✍️ **Optional second pass** (the `cleanup` block in `cloud-asr.json`, **off by default**): a transcription-cleanup step turns spoken wording into a tidy prompt — fixes homophones, punctuation and filler while leaving code, paths and jargon untouched. It falls back to the raw transcript on any failure. It is off by default because it moves paste from ~1 s to ~2 s (the first utterance after a restart can take ~7 s); set `"cleanup": {"enabled": true}` to opt in.
+  **Default ASR: DeepSeek** (`POST /v1/tools/asr`). No local ONNX weights shipped. Put the key in local `system/cloud-asr.json`.
+  **Xiaomi MiMo** config is preserved in [`system/cloud-asr.json.example.mimo`](system/cloud-asr.json.example.mimo); use `--engine mimo-asr` on the `master` branch or after swapping config. Rationale for MiMo: [`docs/指南.md` §1.3.1](docs/指南.md).
+- ✍️ **Optional second pass** (`cleanup`, **off by default**): uses **`deepseek-chat`** by default; falls back to the raw transcript on any failure.
 - ⏹️ **Instant interrupt**: `Esc` on the Power key with no double-tap delay — safe to press repeatedly
 - 🚀 **One-press launch**: double-press *Home* → OpenCode, double-press *TV* → Cursor; if the target folder is
   already open, the existing window is **raised instead of duplicated**

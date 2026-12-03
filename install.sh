@@ -58,8 +58,13 @@ if [ ! -f "$ROOT/system/cloud-asr.json" ] && [ -f "$ROOT/system/cloud-asr.json.e
   chmod 600 "$ROOT/system/cloud-asr.json"
   echo "   已从 example 生成 system/cloud-asr.json（请填入 api_key，此文件不进 git）"
 fi
+if python3 "$ROOT/system/patch/apply-deepseek-asr.py"; then
+  echo "   deepseek-asr 已打入本机 mi-remote（默认引擎）"
+else
+  echo "   ⚠️ deepseek-asr 补丁跳过（可能尚未安装 mi-remote）"
+fi
 if python3 "$ROOT/system/patch/apply-mimo-asr.py"; then
-  echo "   mimo-asr 已打入本机 mi-remote"
+  echo "   mimo-asr 仍保留（可 --engine mimo-asr + cloud-asr.json.example.mimo）"
 else
   echo "   ⚠️ mimo-asr 补丁跳过（可能尚未安装 mi-remote）"
 fi

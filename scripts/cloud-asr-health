@@ -1,5 +1,5 @@
 #!/bin/bash
-# 探测云端 ASR 是否活着（不打印 Key）
+# 探测云端 ASR 是否活着（不打印 Key）；按 cloud-asr.json 的 provider 选 DeepSeek / MiMo
 set -euo pipefail
 PY="${MI_REMOTE_PYTHON:-$HOME/.local/share/mi-remote-linux/versions/0.4.1/bin/python3}"
 if [ -z "${MIMO_ASR_CONFIG:-}" ] && [ -f "$HOME/.config/systemd/user/mi-remote.service" ]; then
@@ -12,8 +12,23 @@ for arg in "$@"; do
     --notify) NOTIFY=1 ;;
   esac
 done
-if [ "$NOTIFY" = 1 ]; then
-  exec "$PY" -c 'from mi_remote_linux.mimo_asr import probe_health; raise SystemExit(0 if probe_health(notify=True) else 1)'
-else
-  exec "$PY" -c 'from mi_remote_linux.mimo_asr import probe_health; raise SystemExit(0 if probe_health() else 1)'
-fi
+export BATON_ASR_NOTIFY="$NOTIFY"
+exec "$PY" -c '
+import json, os
+from pathlib import Path
+
+cfg_path = os.environ.get("MIMO_ASR_CONFIG", "")
+if not cfg_path:
+    print("FAIL: 未设 MIMO_ASR_CONFIG", flush=True)
+    raise SystemExit(1)
+data = json.loads(Path(cfg_path).expanduser().read_text(encoding="utf-8"))
+provider = str(data.get("provider") or "").lower()
+protocol = str(data.get("protocol") or "").lower()
+use_deepseek = provider == "deepseek" or "deepseek" in protocol
+notify = os.environ.get("BATON_ASR_NOTIFY") == "1"
+if use_deepseek:
+    from mi_remote_linux import deepseek_asr as engine
+else:
+    from mi_remote_linux import mimo_asr as engine
+raise SystemExit(0 if engine.probe_health(notify=notify) else 1)
+'
