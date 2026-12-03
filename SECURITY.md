@@ -8,7 +8,7 @@
 
 **请不要开公开 issue。** 走 GitHub 的私密漏洞上报（只有维护者可见）：
 
-<https://github.com/chenweidu666/APP-Baton/security/advisories/new>
+<https://github.com/chenweidu666/APP-Baton-Linux/security/advisories/new>
 
 或邮件 `chenweidu666@users.noreply.github.com`。
 

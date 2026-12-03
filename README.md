@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux%20%2F%20GNOME%20Wayland-blue)
 ![Remote](https://img.shields.io/badge/remote-Xiaomi%20BLE%20Voice%20Remote%20(2717%3A32b8)-orange)
 ![Made with Flutter](https://img.shields.io/badge/tray%20app-Flutter-02569B)
-![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/deepseek)
+![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton-Linux/CI/deepseek)
 
 **English** · [中文说明](README.zh-CN.md)
 
@@ -71,7 +71,7 @@ Requirements:
 - Flutter 3.2x+ (only for the tray app)
 
 ```bash
-git clone https://github.com/chenweidu666/APP-Baton.git
+git clone https://github.com/chenweidu666/APP-Baton-Linux.git
 cd Baton
 ./install.sh          # deploy scripts / udev rule / systemd units / tray app + autostart
 mi-remote doctor      # self-check (expect: 12 pass / 1 warning / 0 fail)

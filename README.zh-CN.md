@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux%20%2F%20GNOME%20Wayland-blue)
 ![Remote](https://img.shields.io/badge/remote-Xiaomi%20BLE%20Voice%20Remote%20(2717%3A32b8)-orange)
 ![托盘应用](https://img.shields.io/badge/%E6%89%98%E7%9B%98%E5%BA%94%E7%94%A8-Flutter-02569B)
-![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton/CI/deepseek)
+![CI](https://img.shields.io/github/actions/workflow/status/chenweidu666/APP-Baton-Linux/CI/deepseek)
 
 [English](README.md) · **中文说明**
 
@@ -60,7 +60,7 @@
 - Flutter（仅托盘应用需要，3.2x+）
 
 ```bash
-git clone https://github.com/chenweidu666/APP-Baton.git
+git clone https://github.com/chenweidu666/APP-Baton-Linux.git
 cd Baton
 ./install.sh          # 部署脚本 / udev 规则 / systemd 服务 / 托盘应用 + 开机自启
 mi-remote doctor      # 自检（应为 12 通过 / 1 警告 / 0 失败）

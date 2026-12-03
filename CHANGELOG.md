@@ -5,6 +5,10 @@
 
 ## Unreleased
 
+### 变更（Changed）
+
+- GitHub / 备份树目录改名为 **`APP-Baton-Linux`**（与 `APP-Baton-Windows` 对称）；旧名 `APP-Baton` 自动重定向
+
 ### 新增（Added）
 
 - **`deepseek` 默认分支**：云端语音默认 **DeepSeek**（`deepseek-asr` 引擎 + `system/patch/deepseek_asr.py`）
